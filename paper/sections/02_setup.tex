@@ -1,0 +1,141 @@
+\section{Conventions and the locked row}
+\label{sec:setup}
+
+\subsection{Permutation convention}
+
+We write a permutation $p\in S_6$ as the word
+\[
+  p(0)p(1)p(2)p(3)p(4)p(5).
+\]
+Multiplication is composition from right to left:
+\begin{equation}
+\label{eq:multiplication-convention}
+  (pq)(i)=p(q(i)).
+\end{equation}
+Thus a permutation acts on every label in a linear-extension word by left
+multiplication.  All factorization, closure, conjugation, and transport
+statements use \cref{eq:multiplication-convention}.
+
+For a poset $Q$ on $\{0,1,2,3,4,5\}$, $\Lin(Q)$ denotes the set of words in
+which every element occurs once and every relation of $Q$ is respected.  The
+row used throughout the main results is the poset $P$ with cover set
+\begin{equation}
+\label{eq:public-covers}
+  \operatorname{Cov}(P)=
+  \{(0,1),(1,2),(1,3),(4,3),(4,5),(5,2)\}.
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  x=1.25cm,
+  y=1.05cm,
+  every node/.style={circle,draw,minimum size=6mm,inner sep=0pt},
+  matching/.style={draw=matchblue,line width=1.4pt}
+]
+  \node (v0) at (-2,0) {$0$};
+  \node (v4) at (0,0) {$4$};
+  \node (v1) at (-1,1) {$1$};
+  \node (v5) at (1,1) {$5$};
+  \node (v3) at (0,2) {$3$};
+  \node (v2) at (2,2) {$2$};
+  \draw (v1)--(v2);
+  \draw (v1)--(v3);
+  \draw (v4)--(v5);
+  \draw[matching] (v0)--(v1);
+  \draw[matching] (v4)--(v3);
+  \draw[matching] (v5)--(v2);
+\end{tikzpicture}
+\caption{The Hasse diagram of $P$.  The heavier edges form the intrinsic
+perfect matching $M=01\mid25\mid34$.}
+\label{fig:p038-hasse}
+\end{figure}
+
+The undirected Hasse graph contains the cycle $1-2-5-4-3-1$ and therefore
+is not a forest.  The induced subposet on $\{1,2,3,5\}$ is an $N$-poset, so
+$P$ is not series-parallel \cite{BabanskyyTypeA2026}.
+
+\begin{lemma}[Intrinsic matching and rigidity]
+\label[lemma]{lem:intrinsic-matching}
+The undirected Hasse graph of $P$ has exactly one perfect matching,
+\[
+  M=01\mid25\mid34.
+\]
+Moreover, $P$ has trivial automorphism group.
+\end{lemma}
+
+\begin{proof}
+Vertex $0$ has degree one, so every perfect matching contains $01$.  Removing
+$0$ and $1$ leaves the path $3-4-5-2$, whose only perfect matching is
+$34\mid25$.  This proves uniqueness.
+
+For rigidity, the minimal elements are $0$ and $4$.  They are distinguished
+because $0$ has one upper cover while $4$ has two, so both are fixed by every
+poset automorphism.  The unique upper cover $1$ of $0$ is then fixed.  Among
+the upper covers of $4$, the element $3$ is maximal and $5$ is not, so they
+are fixed separately.  The remaining element $2$ is fixed as well.
+\end{proof}
+
+\begin{definition}[Exact left factor]
+For a subset $L\subseteq S_6$, a set $B\subseteq S_6$ is an
+\emph{exact left factor} for $L$ if the multiplication map
+\[
+  B\times L\longrightarrow S_6,
+  \qquad (b,\ell)\longmapsto b\ell,
+\]
+is bijective.  It is \emph{identity-normalized} if $\idperm\in B$.
+\end{definition}
+
+Exactness is stronger than the cardinality identity $|B||L|=720$: it also
+requires every group element to have multiplicity one.  If $B$ is exact and
+$b\in B$, then $b^{-1}B$ is again exact and contains the identity.  We call
+this a \emph{base-tile renormalization}.
+
+\subsection{Synthemes and their stabilizers}
+
+A syntheme on $\{0,1,2,3,4,5\}$ is a partition into three unordered pairs.
+The set of synthemes is denoted $\Syn(6)$; its cardinality is
+\[
+  |\Syn(6)|=(6-1)!!=15.
+\]
+For a syntheme $N$ and $p\in S_6$, the notation $p(N)$ means that $p$ is
+applied to each of the six points.  We fix the intrinsic matching from
+\cref{lem:intrinsic-matching} and write
+\begin{equation}
+\label{eq:public-syntheme}
+  M=01\mid25\mid34,
+  \qquad
+  \GM=\Stab_{S_6}(M).
+\end{equation}
+
+The stabilizer can independently flip the entries in each of the three
+pairs and can permute the three pairs.  Consequently
+\begin{equation}
+\label{eq:wreath-stabilizer}
+  \GM\cong (S_2)^3\rtimes S_3=S_2\wr S_3,
+  \qquad |\GM|=2^3\cdot3!=48.
+\end{equation}
+This is the standard perfect-matching stabilizer; no novelty is attached to
+\cref{eq:wreath-stabilizer}.
+
+\subsection{The structured non-subgroup factor}
+
+The earlier public Type-A construction uses two generated subgroups
+\[
+  H=\langle(2\,3)(4\,5),(0\,1)(3\,5)\rangle,
+\]
+\[
+  K=\langle(2\,3)(4\,5),(0\,4\,5)(1\,3\,2)\rangle,
+  \qquad \tau=(3\,4),
+\]
+and the multiplier set
+\begin{equation}
+\label{eq:public-factor}
+  \Apublic=HK\sqcup H\tau K.
+\end{equation}
+Here $|H|=8$, $|K|=6$, each displayed product has size $24$, and
+$|\Apublic|=48$.  The exact factorization
+$S_6=\Apublic\Lin(P)$ is established in the earlier public manuscript and
+reproducibility package \cite{BabanskyyTypeA2026}.  The replay supplied here
+independently regenerates $H$, $K$, both products, their disjointness, and
+all $720$ factor products.

@@ -1,0 +1,102 @@
+\section{The R037 dual-relabeling transport}
+\label{sec:r037}
+
+The canonical inventory has a compatible partner row.  This section keeps
+the public and canonical gauges explicit because conflating them changes the
+displayed syntheme.
+
+Let $R^{\mathrm c}$ be the canonical R037 poset with covers
+\begin{equation}
+\label{eq:canonical-r037-covers}
+  \operatorname{Cov}(R^{\mathrm c})=
+  \{(0,2),(0,3),(1,2),(1,4),(2,5),(3,4)\}.
+\end{equation}
+Set
+\[
+  \sigma=\word{452301},
+  \qquad
+  \omega=\word{543210},
+\]
+where $\omega$ reverses word positions.
+
+\begin{proposition}[Poset and row transport]
+\label[proposition]{prop:r037-row-transport}
+The R037 poset is the relabeled opposite
+\begin{equation}
+\label{eq:r037-poset-transport}
+  R^{\mathrm c}=\sigma\bigl((P^{\mathrm c})^{\mathrm{op}}\bigr).
+\end{equation}
+Consequently,
+\begin{equation}
+\label{eq:r037-row-transport}
+  \Lin(R^{\mathrm c})=\sigma\Lin(P^{\mathrm c})\omega.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Reverse the six covers in \cref{eq:canonical-p038-covers} and apply
+$\sigma$.  The resulting relations are
+\[
+  3<4,\quad 1<4,\quad 2<5,\quad
+  0<2,\quad 1<2,\quad 0<3,
+\]
+which are exactly the covers in \cref{eq:canonical-r037-covers}.  Reversing
+the positions of a linear-extension word gives a linear extension of the
+opposite poset, hence
+$\Lin((P^{\mathrm c})^{\mathrm{op}})=\Lin(P^{\mathrm c})\omega$.
+Relabeling every entry by $\sigma$ proves \cref{eq:r037-row-transport}.
+\end{proof}
+
+If $C\Lin(P^{\mathrm c})=S_6$ exactly, then
+\begin{equation}
+\label{eq:r037-factor-transport}
+  (\sigma C\sigma^{-1})\Lin(R^{\mathrm c})
+  =\sigma C\Lin(P^{\mathrm c})\omega=S_6
+\end{equation}
+exactly.  The reverse construction gives a bijection between the complete
+P038 and R037 fixed-row factor families.  On the seven normalized canonical
+solutions, it is
+\begin{equation}
+\label{eq:solution-transport-map}
+  1\mapsto4,\quad
+  2\mapsto5,\quad
+  3\mapsto1,\quad
+  4\mapsto3,\quad
+  5\mapsto2,\quad
+  6\mapsto6,\quad
+  7\mapsto7.
+\end{equation}
+Every equality here is an equality of complete $48$-word sets after
+conjugation by $\sigma$.
+
+\begin{corollary}[R037 fixed-row classification]
+\label[corollary]{cor:r037-subgroup}
+The R037 row has exactly seven identity-normalized and $105$ global exact
+left factors.  Its two left-translation orbits have sizes $15$ and $90$.
+Canonical P038 solution $3$ is carried to canonical R037 solution $1$, the
+unique normalized subgroup representative; the normalized orbit sections
+again have sizes $1$ and $6$.
+\end{corollary}
+
+\begin{proof}
+Conjugation by $\sigma$ is a bijection on factor sets, preserves identity and
+subgroup status, and intertwines left translation after conjugating the
+translator.  The result follows from
+\cref{thm:normalized-classification,eq:r037-factor-transport}; the complete
+word-set comparison gives the index map in
+\cref{eq:solution-transport-map}.
+\end{proof}
+
+\input{tables/gauge_bridge}
+
+The four synthemes in \cref{tab:gauge-bridge} serve different bookkeeping
+roles.  In particular,
+\[
+  \sigma(M)=03\mid12\mid45
+  \quad\text{but}\quad
+  \sigma(\rho(M))=03\mid14\mid25.
+\]
+The first starts from the public P038 gauge, while the second starts from the
+canonical inventory gauge.  The transport consists only of the explicit
+opposite, relabeling, reversal, and conjugation above; no assertion about an
+outer automorphism of $S_6$ is used or claimed.

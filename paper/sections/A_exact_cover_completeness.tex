@@ -1,0 +1,88 @@
+\section{Exact-cover completeness and orbit audit}
+\label{app:exact-cover}
+
+This appendix makes the computer-assisted part of
+\cref{thm:normalized-classification} auditable without relying on a solver
+library.
+
+\subsection{Finite universe and bitsets}
+
+The universe is the lexicographically ordered tuple of all $720$
+permutations in $S_6$.  A subset is stored as a $720$-bit integer.  For each
+$b\in S_6$, the candidate tile $T_b=b\Lin(P)$ is obtained by exactly fifteen
+applications of \cref{eq:multiplication-convention}.  The replay verifies
+that all $720$ resulting bitsets are distinct.
+
+Identity normalization fixes $T_{\idperm}$.  Any other candidate intersecting
+this base tile is discarded, leaving $653$ candidates.  A lookup table
+records, for each still-uncovered element, every remaining candidate
+containing it.
+
+\subsection{Branch rule}
+
+At a recursive node, let $R$ be the set of uncovered group elements and let
+$s$ be the number of unfilled factor slots.  The search performs the
+following operations.
+\begin{enumerate}[label=\arabic*.]
+\item If $R=\varnothing$, record the translators exactly when $48$ tiles
+have been selected.
+\item Reject the node if $s\leq0$ or $|R|\neq15s$.
+\item Choose a point of $R$ having the fewest candidate tiles that are
+subsets of $R$.
+\item If no compatible candidate covers that point, reject the node.
+\item Otherwise branch over every compatible candidate in lexicographic
+translator order, remove its fifteen points from $R$, and recurse.
+\end{enumerate}
+Selected tiles remain pairwise disjoint because a candidate is admitted only
+when it is a subset of $R$.  The size equation and terminal test ensure that
+every recorded branch consists of exactly $48$ tiles covering $S_6$.
+
+\begin{lemma}
+\label[lemma]{lem:search-completeness}
+The branch procedure is complete for identity-normalized exact left factors
+of $\Lin(P)$.
+\end{lemma}
+
+\begin{proof}
+Let $B$ be any identity-normalized exact factor.  Its partition contains
+$T_{\idperm}$, so it survives the fixed-base step.  At a nonterminal search
+node whose selected tiles belong to this partition, the chosen uncovered
+point lies in exactly one remaining tile of the partition.  That tile is
+disjoint from the selected tiles, hence is a subset of $R$ and occurs among
+the branches examined.  Choosing it preserves the induction hypothesis.
+Repeating reaches the leaf representing $B$, so no normalized factor is
+omitted.
+
+The universe and candidate set are finite, and every branch removes fifteen
+points.  Thus every path has depth at most $48$ and the uncapped traversal
+terminates.  Deduplication cannot remove a distinct translator set.
+\end{proof}
+
+The actual traversal visits $1253$ nodes and records seven unique sets.  The
+replay verifies every recorded product directly, keeping search completeness
+and solution validity as separate checks.
+
+\subsection{Subgroups, stabilizers, and global orbits}
+
+For each normalized factor $B$, subgroup status is tested by
+\[
+  \idperm\in B,
+  \qquad B^{-1}=B,
+  \qquad BB\subseteq B.
+\]
+Only solution $3$ passes.  The replay forms $b^{-1}B$ for all $336$ ordered
+pairs $(B,b)$ with $b\in B$ and looks up each complete $48$-word frozenset.
+All lookups succeed and give the sections $\{3\}$ and
+$\{1,2,4,5,6,7\}$.
+
+To pass from normalized sections to all factors, the replay enumerates
+\[
+  \Stab_L(B)=\{x\in S_6:xB=B\}
+\]
+for $B=\GM$ and $B=\Apublic$.  The results are $\GM$ of order $48$ and
+$H$ of order $8$.  It then explicitly forms both translation orbits,
+verifies their sizes $15$ and $90$ and their disjointness, and checks that
+their normalized intersections are exactly the two sections above.  The
+human group-action argument in \cref{lem:orbit-normalization} proves that no
+global factor can lie outside these orbits.  This separates the finite search
+claim from the orbit--stabilizer deduction of the total $105$.

@@ -1,0 +1,78 @@
+\section{The syntheme transversal}
+\label{sec:transversal}
+
+We first isolate the group-action statement that converts distinct syntheme
+images into an exact factorization.
+
+\begin{lemma}[Coset--syntheme correspondence]
+\label[lemma]{lem:coset-syntheme}
+Let $M$ be any syntheme on six points and let $G_M=\Stab_{S_6}(M)$.  The map
+\[
+  S_6\longrightarrow\Syn(6),
+  \qquad g\longmapsto g^{-1}(M),
+\]
+induces a bijection from the left-coset space $G_M\backslash S_6$ to
+$\Syn(6)$.
+\end{lemma}
+
+\begin{proof}
+If $h\in G_M$, then
+$(hg)^{-1}(M)=g^{-1}h^{-1}(M)=g^{-1}(M)$, so the map is constant on the
+left coset $G_Mg$.  Conversely, if $g^{-1}(M)=k^{-1}(M)$, then
+$kg^{-1}(M)=M$, hence $kg^{-1}\in G_M$ and $G_Mg=G_Mk$.  The action of
+$S_6$ on synthemes is transitive, so the induced injective map is
+surjective.  Equivalently, \cref{eq:wreath-stabilizer} gives
+$[S_6:G_M]=720/48=15=|\Syn(6)|$.
+\end{proof}
+
+\begin{theorem}[P038 syntheme transversal]
+\label[theorem]{thm:syntheme-transversal}
+For the poset $P$ in \cref{eq:public-covers} and the syntheme
+$M=01\mid25\mid34$, the map
+\[
+  \theta:\Lin(P)\longrightarrow\Syn(6),
+  \qquad \theta(\ell)=\ell^{-1}(M),
+\]
+is bijective.  Equivalently, $\Lin(P)$ is a complete left transversal for
+$\GM$, and multiplication gives the unique factorization
+\begin{equation}
+\label{eq:subgroup-factorization}
+  \GM\times\Lin(P)\xrightarrow{\ \sim\ }S_6,
+  \qquad (g,\ell)\longmapsto g\ell.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Recursive topological sorting of \cref{eq:public-covers} is particularly
+small.  Initially the minimal elements are $0$ and $4$.  Continuing with
+the currently minimal labels gives the disjoint prefix decomposition
+\[
+\begin{array}{c|l}
+\text{prefix} & \text{allowed suffixes}\\
+\hline
+014 & 352,\ 523,\ 532\\
+041 & 352,\ 523,\ 532\\
+0451 & 23,\ 32\\
+401 & 352,\ 523,\ 532\\
+4051 & 23,\ 32\\
+4501 & 23,\ 32.
+\end{array}
+\]
+Every recursive branch chooses one current minimal element, so every linear
+extension occurs exactly once.  The displayed branches therefore prove
+$|\Lin(P)|=3+3+2+3+2+2=15$ and produce precisely the words in
+\cref{tab:p038-syntheme-images}.
+
+The same table evaluates $\ell^{-1}(M)$ for every one of those words.  Its
+second column consists of fifteen distinct synthemes.  Since
+$|\Syn(6)|=15$, the map $\theta$ is bijective.  By
+\cref{lem:coset-syntheme}, the words in $\Lin(P)$ meet every left coset of
+$\GM$ exactly once, which is equivalent to \cref{eq:subgroup-factorization}.
+\end{proof}
+
+\input{tables/p038_syntheme_images}
+
+The proof is finite but not computer-dependent: the prefix decomposition
+certifies that the first column is complete, and the second column visibly
+lists every perfect matching on six points once.  The replay in
+\cref{sec:reproducibility} independently regenerates both columns.

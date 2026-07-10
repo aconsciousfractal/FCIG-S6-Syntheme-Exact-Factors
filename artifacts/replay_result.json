@@ -1,0 +1,993 @@
+{
+  "artifact": "S6_EXACT_LEFT_FACTOR_REPLAY_RESULT",
+  "artifact_version": "2.0",
+  "classification": {
+    "factor_inventory": [
+      {
+        "component": "six-element",
+        "identification": null,
+        "index": 1,
+        "is_subgroup": false,
+        "sha256": "4d7dd0cb93f7443f55316a67ea52bddce4b8241fb60c92d7b369ee41b133c753"
+      },
+      {
+        "component": "six-element",
+        "identification": null,
+        "index": 2,
+        "is_subgroup": false,
+        "sha256": "1ef491bb01eb0e0773b315687585c8dc6ea00b9abd4c008215eacbc12b09b970"
+      },
+      {
+        "component": "singleton",
+        "identification": "G_M",
+        "index": 3,
+        "is_subgroup": true,
+        "sha256": "9ac214ac54f11f312aaa4f6c3b3e6303ce129cff2f0f5e42996d92dd555e986e"
+      },
+      {
+        "component": "six-element",
+        "identification": null,
+        "index": 4,
+        "is_subgroup": false,
+        "sha256": "d18f162d134ca1680fc9c4b1fb165fa0174fb0e797f44acf60d26042f38f6425"
+      },
+      {
+        "component": "six-element",
+        "identification": "A_public",
+        "index": 5,
+        "is_subgroup": false,
+        "sha256": "2fe1cf838234b8e90c4ac2ea381a8e149449fbf199854bac1872797643aa41ed"
+      },
+      {
+        "component": "six-element",
+        "identification": null,
+        "index": 6,
+        "is_subgroup": false,
+        "sha256": "0ac258f0fc40e6c6f47c87cf7de01157929ee1f51a13eba0e39a1bea5498f101"
+      },
+      {
+        "component": "six-element",
+        "identification": null,
+        "index": 7,
+        "is_subgroup": false,
+        "sha256": "b8d90ad13a5c94478b3be4b7c86a8fae382bac3f3fab67891a4889f1a93b186d"
+      }
+    ],
+    "global_translation_orbits": {
+      "A_public": {
+        "left_stabilizer_order": 8,
+        "normalized_solution_indices": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7
+        ],
+        "orbit_size": 90,
+        "renormalization_multiplicity": {
+          "1": 8,
+          "2": 8,
+          "4": 8,
+          "5": 8,
+          "6": 8,
+          "7": 8
+        }
+      },
+      "G_M": {
+        "left_stabilizer_order": 48,
+        "normalized_solution_indices": [
+          3
+        ],
+        "orbit_size": 15
+      },
+      "factor_total": 105,
+      "orbit_count": 2
+    },
+    "independent_search": {
+      "candidate_tiles": 720,
+      "candidates_disjoint_from_base": 653,
+      "distinct_translates": 720,
+      "nodes": 1253,
+      "solution_count": 7,
+      "status": "COMPLETE_NO_LIMITS",
+      "translator_words": [
+        [
+          "012345",
+          "012435",
+          "013254",
+          "013524",
+          "014253",
+          "014523",
+          "015342",
+          "015432",
+          "102345",
+          "102435",
+          "103254",
+          "103524",
+          "104253",
+          "104523",
+          "105342",
+          "105432",
+          "250341",
+          "250431",
+          "251340",
+          "251430",
+          "253014",
+          "253104",
+          "254013",
+          "254103",
+          "340251",
+          "340521",
+          "341250",
+          "341520",
+          "342015",
+          "342105",
+          "345012",
+          "345102",
+          "430251",
+          "430521",
+          "431250",
+          "431520",
+          "432015",
+          "432105",
+          "435012",
+          "435102",
+          "520341",
+          "520431",
+          "521340",
+          "521430",
+          "523014",
+          "523104",
+          "524013",
+          "524103"
+        ],
+        [
+          "012345",
+          "012435",
+          "013254",
+          "013524",
+          "014253",
+          "014523",
+          "015342",
+          "015432",
+          "102354",
+          "102534",
+          "103245",
+          "103425",
+          "104352",
+          "104532",
+          "105243",
+          "105423",
+          "240351",
+          "240531",
+          "243015",
+          "245013",
+          "251340",
+          "251430",
+          "253104",
+          "254103",
+          "341250",
+          "341520",
+          "342105",
+          "345102",
+          "350241",
+          "350421",
+          "352014",
+          "354012",
+          "420351",
+          "420531",
+          "423015",
+          "425013",
+          "431250",
+          "431520",
+          "432105",
+          "435102",
+          "521340",
+          "521430",
+          "523104",
+          "524103",
+          "530241",
+          "530421",
+          "532014",
+          "534012"
+        ],
+        [
+          "012345",
+          "012435",
+          "013254",
+          "013524",
+          "014253",
+          "014523",
+          "015342",
+          "015432",
+          "102453",
+          "102543",
+          "103452",
+          "103542",
+          "104235",
+          "104325",
+          "105234",
+          "105324",
+          "230451",
+          "230541",
+          "234015",
+          "235014",
+          "251340",
+          "251430",
+          "253104",
+          "254103",
+          "320451",
+          "320541",
+          "324015",
+          "325014",
+          "341250",
+          "341520",
+          "342105",
+          "345102",
+          "431250",
+          "431520",
+          "432105",
+          "435102",
+          "450231",
+          "450321",
+          "452013",
+          "453012",
+          "521340",
+          "521430",
+          "523104",
+          "524103",
+          "540231",
+          "540321",
+          "542013",
+          "543012"
+        ],
+        [
+          "012345",
+          "012435",
+          "013254",
+          "014253",
+          "031524",
+          "034521",
+          "035142",
+          "035412",
+          "102345",
+          "102435",
+          "103254",
+          "104253",
+          "140523",
+          "143520",
+          "145032",
+          "145302",
+          "250143",
+          "250413",
+          "251034",
+          "251304",
+          "253140",
+          "253410",
+          "254031",
+          "254301",
+          "301524",
+          "304521",
+          "305142",
+          "305412",
+          "340251",
+          "341250",
+          "342015",
+          "342105",
+          "410523",
+          "413520",
+          "415032",
+          "415302",
+          "430251",
+          "431250",
+          "432015",
+          "432105",
+          "520341",
+          "520431",
+          "521340",
+          "521430",
+          "523014",
+          "523104",
+          "524013",
+          "524103"
+        ],
+        [
+          "012345",
+          "012435",
+          "013254",
+          "014253",
+          "041523",
+          "043521",
+          "045132",
+          "045312",
+          "102345",
+          "102435",
+          "103254",
+          "104253",
+          "130524",
+          "134520",
+          "135042",
+          "135402",
+          "250134",
+          "250314",
+          "251043",
+          "251403",
+          "253041",
+          "253401",
+          "254130",
+          "254310",
+          "310524",
+          "314520",
+          "315042",
+          "315402",
+          "340251",
+          "341250",
+          "342015",
+          "342105",
+          "401523",
+          "403521",
+          "405132",
+          "405312",
+          "430251",
+          "431250",
+          "432015",
+          "432105",
+          "520341",
+          "520431",
+          "521340",
+          "521430",
+          "523014",
+          "523104",
+          "524013",
+          "524103"
+        ],
+        [
+          "012345",
+          "013254",
+          "013524",
+          "015342",
+          "021435",
+          "024153",
+          "024513",
+          "025431",
+          "102345",
+          "103254",
+          "103524",
+          "105342",
+          "150432",
+          "152430",
+          "154023",
+          "154203",
+          "201435",
+          "204153",
+          "204513",
+          "205431",
+          "250341",
+          "251340",
+          "253014",
+          "253104",
+          "340152",
+          "340512",
+          "341025",
+          "341205",
+          "342150",
+          "342510",
+          "345021",
+          "345201",
+          "430251",
+          "430521",
+          "431250",
+          "431520",
+          "432015",
+          "432105",
+          "435012",
+          "435102",
+          "510432",
+          "512430",
+          "514023",
+          "514203",
+          "520341",
+          "521340",
+          "523014",
+          "523104"
+        ],
+        [
+          "012345",
+          "013254",
+          "013524",
+          "015342",
+          "051432",
+          "052431",
+          "054123",
+          "054213",
+          "102345",
+          "103254",
+          "103524",
+          "105342",
+          "120435",
+          "124053",
+          "124503",
+          "125430",
+          "210435",
+          "214053",
+          "214503",
+          "215430",
+          "250341",
+          "251340",
+          "253014",
+          "253104",
+          "340125",
+          "340215",
+          "341052",
+          "341502",
+          "342051",
+          "342501",
+          "345120",
+          "345210",
+          "430251",
+          "430521",
+          "431250",
+          "431520",
+          "432015",
+          "432105",
+          "435012",
+          "435102",
+          "501432",
+          "502431",
+          "504123",
+          "504213",
+          "520341",
+          "521340",
+          "523014",
+          "523104"
+        ]
+      ],
+      "universe_points": 720
+    },
+    "renormalization": {
+      "component_sizes": [
+        1,
+        6
+      ],
+      "components": [
+        [
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "matched": 336,
+      "transitions": 336,
+      "unmatched": []
+    },
+    "source_inventory_match": true
+  },
+  "conventions": {
+    "factor_side": "left",
+    "multiplication": "compose(p,q)[i]=p[q[i]]",
+    "permutation_word": "p(0)p(1)...p(5)",
+    "syntheme_action": "apply the permutation to every point of every duad"
+  },
+  "coxeter_boundary": {
+    "length_additive_pairs": 51,
+    "total_pairs": 720,
+    "wall_profiles": {
+      "A_public": {
+        "base_boundary_half_walls": 29,
+        "base_chambers": 15,
+        "base_connected": true,
+        "base_internal_edges": 23,
+        "block_adjacency_edges": 216,
+        "block_degree_profile": {
+          "11": 8,
+          "8": 16,
+          "9": 24
+        },
+        "block_triangles": 216,
+        "cross_block_edges": 696,
+        "global_coxeter_edges": 1800
+      },
+      "G_M": {
+        "base_boundary_half_walls": 29,
+        "base_chambers": 15,
+        "base_connected": true,
+        "base_internal_edges": 23,
+        "block_adjacency_edges": 192,
+        "block_degree_profile": {
+          "8": 48
+        },
+        "block_triangles": 160,
+        "cross_block_edges": 696,
+        "global_coxeter_edges": 1800
+      }
+    }
+  },
+  "factor_representatives": {
+    "A_public": {
+      "distinct": 720,
+      "exact": true,
+      "pairs": 720,
+      "profile": {
+        "1": 720
+      }
+    },
+    "G_M": {
+      "distinct": 720,
+      "exact": true,
+      "pairs": 720,
+      "profile": {
+        "1": 720
+      }
+    },
+    "intersection": 24,
+    "structured_A_public": {
+      "HK_size": 24,
+      "H_order": 8,
+      "HtauK_size": 24,
+      "K_order": 6,
+      "intersection": 0,
+      "left_stabilizer_is_H": true,
+      "regenerates_locked_factor": true
+    }
+  },
+  "input": {
+    "path": "fixed_row_data.json",
+    "sha256": "fb4d91e580ec09f442789469a7ff95e256042eb9b5884e3b0249b5c471f2b141"
+  },
+  "payload_sha256": "ca43676403419559b2c1bd307d7be372b8587572fd284ac537d88ecb3d82d683",
+  "syntheme_bijection": [
+    {
+      "inverse_image": "01|23|45",
+      "linear_extension": "014352"
+    },
+    {
+      "inverse_image": "01|25|34",
+      "linear_extension": "014523"
+    },
+    {
+      "inverse_image": "01|24|35",
+      "linear_extension": "014532"
+    },
+    {
+      "inverse_image": "02|13|45",
+      "linear_extension": "041352"
+    },
+    {
+      "inverse_image": "02|15|34",
+      "linear_extension": "041523"
+    },
+    {
+      "inverse_image": "02|14|35",
+      "linear_extension": "041532"
+    },
+    {
+      "inverse_image": "03|15|24",
+      "linear_extension": "045123"
+    },
+    {
+      "inverse_image": "03|14|25",
+      "linear_extension": "045132"
+    },
+    {
+      "inverse_image": "03|12|45",
+      "linear_extension": "401352"
+    },
+    {
+      "inverse_image": "05|12|34",
+      "linear_extension": "401523"
+    },
+    {
+      "inverse_image": "04|12|35",
+      "linear_extension": "401532"
+    },
+    {
+      "inverse_image": "05|13|24",
+      "linear_extension": "405123"
+    },
+    {
+      "inverse_image": "04|13|25",
+      "linear_extension": "405132"
+    },
+    {
+      "inverse_image": "05|14|23",
+      "linear_extension": "450123"
+    },
+    {
+      "inverse_image": "04|15|23",
+      "linear_extension": "450132"
+    }
+  ],
+  "transport": {
+    "all_exact": true,
+    "gauges": {
+      "canonical_p038": "05|12|34",
+      "canonical_r037": "03|14|25",
+      "public_p038": "01|25|34",
+      "sigma_image_public_p038": "03|12|45"
+    },
+    "row_rule": "L(R037) = sigma L(P038) omega",
+    "row_transport_exact": true,
+    "solution_map": {
+      "1": 4,
+      "2": 5,
+      "3": 1,
+      "4": 3,
+      "5": 2,
+      "6": 6,
+      "7": 7
+    }
+  },
+  "validation": {
+    "checks": [
+      {
+        "check": "S6 has order 720",
+        "observed": 720,
+        "pass": true
+      },
+      {
+        "check": "covers regenerate the locked public row",
+        "observed": 15,
+        "pass": true
+      },
+      {
+        "check": "the public row has 15 extensions",
+        "observed": 15,
+        "pass": true
+      },
+      {
+        "check": "there are 15 synthemes",
+        "observed": 15,
+        "pass": true
+      },
+      {
+        "check": "the inverse-image table is bijective",
+        "observed": 15,
+        "pass": true
+      },
+      {
+        "check": "M is the unique perfect matching of the cover graph",
+        "observed": [
+          "01|25|34"
+        ],
+        "pass": true
+      },
+      {
+        "check": "the P038 poset has trivial automorphism group",
+        "observed": [
+          "012345"
+        ],
+        "pass": true
+      },
+      {
+        "check": "the matching stabilizer has order 48",
+        "observed": 48,
+        "pass": true
+      },
+      {
+        "check": "H and K regenerate with orders 8 and 6",
+        "observed": {
+          "H": 8,
+          "K": 6
+        },
+        "pass": true
+      },
+      {
+        "check": "HK and H tau K are disjoint 24-element sets",
+        "observed": {
+          "HK": 24,
+          "HtauK": 24,
+          "intersection": 0
+        },
+        "pass": true
+      },
+      {
+        "check": "the structured formula regenerates locked A_public",
+        "observed": 48,
+        "pass": true
+      },
+      {
+        "check": "the subgroup orbit is exact",
+        "observed": {
+          "distinct": 720,
+          "exact": true,
+          "pairs": 720,
+          "profile": {
+            "1": 720
+          }
+        },
+        "pass": true
+      },
+      {
+        "check": "the public orbit is exact",
+        "observed": {
+          "distinct": 720,
+          "exact": true,
+          "pairs": 720,
+          "profile": {
+            "1": 720
+          }
+        },
+        "pass": true
+      },
+      {
+        "check": "A_public is not a subgroup",
+        "observed": false,
+        "pass": true
+      },
+      {
+        "check": "the locked closure witness is correct",
+        "observed": [
+          "012435",
+          "102453",
+          "102354"
+        ],
+        "pass": true
+      },
+      {
+        "check": "the two public orbits intersect in 24 elements",
+        "observed": 24,
+        "pass": true
+      },
+      {
+        "check": "rho sends the public row to the canonical row",
+        "observed": 15,
+        "pass": true
+      },
+      {
+        "check": "all seven transported public factors are exact",
+        "observed": [
+          720,
+          720,
+          720,
+          720,
+          720,
+          720,
+          720
+        ],
+        "pass": true
+      },
+      {
+        "check": "solution 3 is the unique subgroup",
+        "observed": [
+          3
+        ],
+        "pass": true
+      },
+      {
+        "check": "solution 3 is G_M",
+        "observed": 48,
+        "pass": true
+      },
+      {
+        "check": "solution 5 is A_public",
+        "observed": 48,
+        "pass": true
+      },
+      {
+        "check": "the independent search is uncapped and complete",
+        "observed": "COMPLETE_NO_LIMITS",
+        "pass": true
+      },
+      {
+        "check": "the independent search visits 1253 nodes",
+        "observed": 1253,
+        "pass": true
+      },
+      {
+        "check": "the independent search finds seven factors",
+        "observed": 7,
+        "pass": true
+      },
+      {
+        "check": "the independent inventory matches 7/7",
+        "observed": true,
+        "pass": true
+      },
+      {
+        "check": "all 336 renormalizations remain in the inventory",
+        "observed": {
+          "component_sizes": [
+            1,
+            6
+          ],
+          "components": [
+            [
+              3
+            ],
+            [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "matched": 336,
+          "transitions": 336,
+          "unmatched": []
+        },
+        "pass": true
+      },
+      {
+        "check": "the renormalization components are 1+6",
+        "observed": [
+          [
+            3
+          ],
+          [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "check": "the left stabilizers have orders 48 and 8",
+        "observed": {
+          "A_public": 8,
+          "G_M": 48
+        },
+        "pass": true
+      },
+      {
+        "check": "the left stabilizer of A_public is exactly H",
+        "observed": 8,
+        "pass": true
+      },
+      {
+        "check": "the two translation orbits have sizes 15 and 90",
+        "observed": {
+          "A_public": 90,
+          "G_M": 15
+        },
+        "pass": true
+      },
+      {
+        "check": "the two translation orbits are disjoint and contain 105 factors",
+        "observed": 105,
+        "pass": true
+      },
+      {
+        "check": "the normalized sections of the two orbits exhaust all seven factors",
+        "observed": {
+          "A_public": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7
+          ],
+          "G_M": [
+            3
+          ]
+        },
+        "pass": true
+      },
+      {
+        "check": "each non-subgroup normalized representative occurs eight times",
+        "observed": {
+          "1": 8,
+          "2": 8,
+          "4": 8,
+          "5": 8,
+          "6": 8,
+          "7": 8
+        },
+        "pass": true
+      },
+      {
+        "check": "sigma and omega transport the canonical P038 row to R037",
+        "observed": 15,
+        "pass": true
+      },
+      {
+        "check": "all seven canonical R037 factors are exact",
+        "observed": [
+          720,
+          720,
+          720,
+          720,
+          720,
+          720,
+          720
+        ],
+        "pass": true
+      },
+      {
+        "check": "sigma transports all seven P038 factors to R037",
+        "observed": {
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true,
+          "5": true,
+          "6": true,
+          "7": true
+        },
+        "pass": true
+      },
+      {
+        "check": "sigma transports subgroup solution 3 to R037 solution 1",
+        "observed": {
+          "source": 3,
+          "target": 1
+        },
+        "pass": true
+      },
+      {
+        "check": "only 51 of 720 subgroup-row pairs are length-additive",
+        "observed": "51/720",
+        "pass": true
+      },
+      {
+        "check": "the public-orbit Coxeter wall profile matches the S5 certificate",
+        "observed": {
+          "base_boundary_half_walls": 29,
+          "base_chambers": 15,
+          "base_connected": true,
+          "base_internal_edges": 23,
+          "block_adjacency_edges": 216,
+          "block_degree_profile": {
+            "11": 8,
+            "8": 16,
+            "9": 24
+          },
+          "block_triangles": 216,
+          "cross_block_edges": 696,
+          "global_coxeter_edges": 1800
+        },
+        "pass": true
+      },
+      {
+        "check": "the complete block-graph profiles distinguish the two orbits",
+        "observed": {
+          "A_public": {
+            "base_boundary_half_walls": 29,
+            "base_chambers": 15,
+            "base_connected": true,
+            "base_internal_edges": 23,
+            "block_adjacency_edges": 216,
+            "block_degree_profile": {
+              "11": 8,
+              "8": 16,
+              "9": 24
+            },
+            "block_triangles": 216,
+            "cross_block_edges": 696,
+            "global_coxeter_edges": 1800
+          },
+          "G_M": {
+            "base_boundary_half_walls": 29,
+            "base_chambers": 15,
+            "base_connected": true,
+            "base_internal_edges": 23,
+            "block_adjacency_edges": 192,
+            "block_degree_profile": {
+              "8": 48
+            },
+            "block_triangles": 160,
+            "cross_block_edges": 696,
+            "global_coxeter_edges": 1800
+          }
+        },
+        "pass": true
+      }
+    ],
+    "overall_pass": true,
+    "passed": 40,
+    "total": 40
+  }
+}

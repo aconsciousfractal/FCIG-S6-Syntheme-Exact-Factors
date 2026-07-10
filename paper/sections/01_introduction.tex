@@ -1,0 +1,100 @@
+\section{Introduction}
+\label{sec:introduction}
+
+A finite subset of a group can tile the group in more than one structurally
+distinct way.  The example resolved here is the linear-extension row of the
+six-element poset
+\begin{equation}
+\label{eq:public-covers-intro}
+  0<1,\qquad 1<2,\qquad 1<3,\qquad
+  4<3,\qquad 4<5,\qquad 5<2.
+\end{equation}
+Writing $\Lin(P)$ for its fifteen linear extensions, the main classification
+is
+\begin{equation}
+\label{eq:headline-classification}
+  |\AllExact(P)|=105=15+90,
+  \qquad |S_6\backslash\AllExact(P)|=2,
+\end{equation}
+where $\AllExact(P)$ is the family of all sets $B\subseteq S_6$ for which
+$B\times\Lin(P)\to S_6$ is bijective, and $S_6$ acts by left translation of
+the factor.  Thus the carrier and the row do not determine a unique factor
+orbit.
+
+This provides progress toward Problem 2 in the Open Problems section of
+\cite{BabanskyyTypeA2026} by resolving its certificate-compression target for
+the P038 row: it replaces a bare exact-cover witness by an intrinsic syntheme
+transversal and a complete fixed-row orbit classification.
+
+One orbit has a short human proof.  The undirected Hasse graph of $P$ has
+the unique perfect matching, or syntheme,
+\[
+  M=01\mid25\mid34.
+\]
+For $\GM=\Stab_{S_6}(M)$, the map
+\[
+  \ell\longmapsto\ell^{-1}(M)
+\]
+sends the fifteen words of $\Lin(P)$ to all fifteen synthemes without
+repetition.  The fibers of the $S_6$-action are the left cosets of $\GM$,
+so this proves
+\[
+  S_6=\GM\Lin(P),
+  \qquad \GM\cong S_2\wr S_3.
+\]
+The corresponding translation orbit has size $720/48=15$.
+
+The second orbit starts from the structured non-subgroup factor
+\[
+  \Apublic=HK\sqcup H\tau K
+\]
+found in earlier public work on this Type-A row
+\cite{BabanskyyTypeA2026}.  Here $|H|=8$, $|K|=6$, both displayed products
+have size $24$, and $\Apublic\Lin(P)=S_6$ exactly.  The replay reconstructs
+$H$, $K$, and $\tau$ rather than trusting a stored list of $48$ words.  Its
+left setwise stabilizer is exactly $H$, so the translation orbit of
+$\Apublic$ has size $720/8=90$.
+
+Completeness requires a finite search.  Requiring an exact factor to contain
+the identity selects seven normalized factors.  Base-tile renormalization
+$B\mapsto b^{-1}B$ splits them into sections of sizes $1$ and $6$; a group
+action lemma identifies these sections with the intersections of the two
+global translation orbits.  Hence the normalized result is not the endpoint:
+orbit--stabilizer upgrades it to the complete fixed-row count in
+\cref{eq:headline-classification}.  The uncapped exact-cover search visits
+$1253$ recursive nodes, and its seven complete word sets agree $7/7$ with an
+independent canonical-gauge inventory.
+
+\paragraph{Contributions.}
+The paper makes four bounded contributions.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item It identifies the unique cover-graph matching of $P$ and gives a
+human-verifiable syntheme transversal proving the subgroup factorization.
+\item It classifies all exact left factors for this fixed row: precisely
+$105$, in translation orbits of sizes $15$ and $90$, with stabilizers of
+orders $48$ and $8$.
+\item It separates the two orbits by complete block-adjacency degree and
+triangle profiles, and records the Coxeter length boundary and the explicit
+R037 dual-relabeling transport.
+\item It supplies a standalone standard-library replay that reconstructs the
+structured factors, runs the uncapped search, and verifies every finite count
+from locked inputs.
+\end{enumerate}
+
+The scope is deliberately narrow.  The matching-stabilizer structure and
+its coset action are classical.  The exactness of the $\Apublic$ orbit is
+credited to the earlier public package.  The new classification concerns
+only the displayed row; it is not a classification of all six-element
+posets or all factorizations of $S_6$.  No assertion involving $\phi$, duad
+dictionaries, or the outer automorphism of $S_6$ is used.  Finally, the
+subgroup factorization is not length-additive: only $51$ of its $720$
+products satisfy Coxeter length additivity.
+
+The paper is organized as follows.  We lock the poset, matching, and factors
+in \cref{sec:setup}; prove the syntheme transversal in
+\cref{sec:transversal}; and compare the two representatives in
+\cref{sec:orbits}.  The global fixed-row classification is
+\cref{sec:classification}.  The R037 transport appears in \cref{sec:r037},
+the Coxeter diagnostics and prior-art boundary in
+\cref{sec:coxeter-related}, and the standalone audit in
+\cref{sec:reproducibility,app:exact-cover}.

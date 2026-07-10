@@ -1,0 +1,138 @@
+\section{Coxeter boundary and related work}
+\label{sec:coxeter-related}
+
+\subsection{Failure of length additivity}
+
+Let $\ell_S(w)$ denote the inversion number of the permutation word $w$,
+the standard Coxeter length in $S_6$ \cite{BjornerBrenti2005}.
+
+\begin{proposition}[Exact but not length-additive]
+\label[proposition]{prop:not-length-additive}
+For the subgroup orbit in \cref{eq:subgroup-factorization}, exactly $51$
+of the $720$ pairs $(g,\ell)\in\GM\times\Lin(P)$ satisfy
+\[
+  \ell_S(g\ell)=\ell_S(g)+\ell_S(\ell).
+\]
+In particular, the exact factorization is not a length-additive Coxeter
+factorization.
+\end{proposition}
+
+\begin{proof}
+For all $48\cdot15$ pairs, the replay forms $g\ell$ using
+\cref{eq:multiplication-convention} and computes the three inversion
+numbers.  Equality holds for $51$ pairs and fails for $669$.  A
+length-additive factorization would require equality for every pair.
+\end{proof}
+
+This proposition is a boundary, not a separate novelty claim.  It prevents
+the transversal in \cref{thm:syntheme-transversal} from being read as a
+parabolic or minimal-length coset-representative theorem.
+
+\subsection{Complete block-graph profiles}
+
+Join two chambers when their words differ by one adjacent swap of positions.
+The induced graph on $\Lin(P)$ is connected, has $15$ vertices and $23$
+internal edges, and therefore has
+\[
+  15\cdot5-2\cdot23=29
+\]
+boundary half-walls.  An exact factor $B$ partitions the $720$ chambers into
+the $48$ blocks $b\Lin(P)$.  Let $\Gamma_B$ be the simple graph on these
+blocks, with an edge when at least one chamber edge crosses between them.
+
+\begin{proposition}[Block-graph separation]
+\label[proposition]{prop:block-graph-separation}
+The two translation orbits have the profiles in
+\cref{tab:wall-profiles}.  In the degree-profile row, $d^m$ means that $m$
+vertices have degree $d$.  In particular, $\Gamma_{\GM}$ is $8$-regular,
+whereas $\Gamma_{\Apublic}$ has three vertex degrees.  The two block graphs,
+and hence the two translation orbits, are not isomorphic.
+\end{proposition}
+
+\begin{table}[H]
+\centering
+\caption{Complete Coxeter block-adjacency diagnostics for the two exact
+orbits.}
+\label{tab:wall-profiles}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & $\GM$ orbit & $\Apublic$ orbit \\
+\midrule
+Global chamber edges & $1800$ & $1800$ \\
+Cross-block chamber edges & $696$ & $696$ \\
+Block-graph edges & $192$ & $216$ \\
+Block-degree profile & $8^{48}$ & $8^{16}9^{24}11^8$ \\
+Block-graph triangles & $160$ & $216$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+The chamber graph has $720\cdot5/2=1800$ edges.  Left multiplication
+preserves adjacent-position swaps, so every translated row block has the
+same $23$ internal edges.  Exactness makes the blocks disjoint, giving
+$1800-48\cdot23=696$ cross-block chamber edges in either orbit.  The
+replay then forms the simple quotient graph from all crossing edges and
+counts its edges, vertex degrees, and unordered triangles.  It obtains
+exactly the two profiles displayed in \cref{tab:wall-profiles}.  Different
+degree multisets preclude a graph isomorphism.  Since global left translation
+induces a chamber-graph automorphism, the profile is constant on each factor
+orbit; it therefore separates the two orbits in
+\cref{thm:normalized-classification}.
+\end{proof}
+
+\subsection{Prior-art boundary}
+
+Linear extensions and their enumeration are standard \cite{Stanley2012}.
+Bj{\"o}rner and Wachs study generalized quotients in Coxeter groups and
+obtain linear-extension factorizations for important rooted-forest cases
+\cite{BjornerWachs1988}.  Gaetz and Gao construct splittings from separable
+elements in finite Weyl groups and classify generalized-quotient splittings
+in symmetric groups \cite{GaetzGao2020}.  The undirected Hasse graph of P038
+is cyclic, and \cref{prop:not-length-additive} gives a direct numerical
+separation from the length-additive setting.
+
+Synthemes are perfect matchings, and the stabilizer/coset model in
+\cref{lem:coset-syntheme} is classical; see, for example, the perfect-matching
+action in \cite{Lindzey2017}.  Exact factorizations of finite and symmetric
+groups have a broad literature \cite{WiegoldWilliamson1980,Kabenyuk2021}.
+Related modern terminology appears in work on symmetric-group tilings,
+codes, subgroup perfect codes, and Cayley transversals
+\cite{FangXia2026,FangLi2026,MaWallsWangZhou2020,ChenWangXia2020,ShawKotalBagchi2026}.
+Our row $\Lin(P)$ is not a subgroup, and the theorem concerns its explicit
+interaction with a matching stabilizer rather than a factorization by two
+subgroups.
+
+
+General factorizations of groups into subsets are surveyed, especially in the
+abelian setting, by Szab\'o and Sands \cite{SzaboSands2009}; the nonabelian
+existence problem is treated by Bildanov, Goryachenko, and Vasil'ev
+\cite{BildanovGoryachenkoVasilev2020}.  A recent graph-theoretic formulation
+identifies maximal unique-product factors with maximal independent sets in a
+Cayley graph \cite{Kabenyuk2026Factors}.  Under inversion,
+$B\Lin(P)=S_6$ is equivalent to $\Lin(P)^{-1}B^{-1}=S_6$.  Thus the factors
+classified here correspond to maximum independent sets in the Cayley graph
+attached to $\Lin(P)^{-1}$; the packing bound is attained because
+$15\cdot48=720$.  This is a useful general reformulation, but the cited work
+does not analyze this linear-extension row, its syntheme map, or its maximum
+independent sets.
+
+The factorization $\Apublic\Lin(P)=S_6$ and its Type-A chamber tiling belong
+to the author's earlier public manuscript and package and are not presented
+as new here \cite{BabanskyyTypeA2026}.  The need to distinguish a
+linear-extension row from a subgroup row is also visible in the public
+$S_4$ witness study \cite{BabanskyyS4Witness2026}.  The additional content
+here is bounded to the intrinsic syntheme transversal, the complete
+$105$-factor fixed-row classification, and the certified separation of its
+two translation orbits.
+
+For the P038 row, the intrinsic syntheme and the complete factor/stabilizer
+profile resolve the certificate-compression target posed within Problem 2 of
+\cite{BabanskyyTypeA2026}.  This is progress toward that problem for one row;
+it does not classify the remaining six-element non-series-parallel extension
+tilers.
+
+A targeted search, refreshed in July 2026 through the subset-factor and
+Cayley-graph sources above, did not locate these exact P038 statements.
+This is a scoped literature report, not a claim that every possible
+formulation in the broader literature has been exhausted.

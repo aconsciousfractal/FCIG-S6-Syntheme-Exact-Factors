@@ -1,0 +1,67 @@
+\section{Reproducibility package}
+\label{sec:reproducibility}
+
+The manuscript bundle contains a standalone replay directory requiring only
+Python 3 and the standard library.  From the archive root, run
+\begin{verbatim}
+python scripts/replay_exact_factors.py
+\end{verbatim}
+to regenerate \path{artifacts/replay_result.json}.  The summary fields of a
+passing run report
+\begin{verbatim}
+validation=40/40 search=7 solutions/1253 nodes
+global=105 factors/2 orbits
+\end{verbatim}
+No source-workspace checkout, external package, random seed, time cap, node
+cap, or solution cap is used.
+
+The file \path{data/fixed_row_data.json} contains the public covers, all
+fifteen extension words, generators for $H$ and $K$, $\tau$, the complete
+canonical P038 and R037 factor words, the gauge permutations, the row
+reversal, expected finite counts, and SHA-256 provenance for the upstream
+certificates.  The replay does not trust the stored conclusions.  In
+particular, it regenerates $H$, $K$, $HK$, $H\tau K$, and $\Apublic$ before
+testing exactness.
+
+\begin{table}[H]
+\centering
+\caption{Claim-to-replay dependency map.}
+\label{tab:claim-dependencies}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}p{0.65\textwidth}@{}}
+\toprule
+Statement & Replayed evidence \\
+\midrule
+\Cref{lem:intrinsic-matching} & Enumerate cover-graph perfect matchings and all label permutations preserving the directed cover relation. \\
+\Cref{thm:syntheme-transversal} & Regenerate $\Lin(P)$; compute all inverse syntheme images; compare with $\Syn(6)$; multiply $\GM\times\Lin(P)$. \\
+\Cref{thm:two-orbits} & Generate $\GM$, $H$, $K$, and $\Apublic$; verify both multiplicity profiles, the closure witness, and the intersection. \\
+\Cref{thm:normalized-classification} & Run the uncapped search; compare all seven normalized factors; verify $336$ renormalizations, both left stabilizers, the two global orbits, and the total $105$. \\
+\Cref{prop:r037-row-transport,cor:r037-subgroup} & Compare the relabeled opposite covers, verify the row identity, and conjugate all seven complete factor sets. \\
+\Cref{prop:not-length-additive,prop:block-graph-separation} & Compute inversion lengths for $720$ pairs and reconstruct both complete block-graph profiles. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{tables/replay_manifest}
+
+The root file \path{MANIFEST_SHA256.txt} records every manuscript source,
+locked input, replay script, replay artifact, license file, and package
+document with a complete SHA-256 digest and a POSIX-style relative path.  It
+excludes itself to avoid circularity and excludes the convenience PDF because
+TeX distributions can differ in font and package bytes.  The exact PDF
+distributed with a release is pinned separately by
+\path{RELEASE_SHA256.txt}; the source manifest remains the complete integrity
+record for all non-PDF release files.
+
+The finite classification also has a source-level cross-check.  A historical
+canonical-gauge search, not distributed in this package, closed after $1664$
+nodes.  It is corroborative only.  The computer-assisted proof published here
+depends on the included public-gauge, no-limit search closing after $1253$
+nodes and its direct exactness checks.  After conjugation by $\rho$, all seven
+output sets agree with the historical inventory.  Node counts need not agree
+because gauges and branch orders differ; equality of the complete factor sets,
+now serialized by the included replay, is the load-bearing comparison.
+
+For byte reproducibility, \path{main.tex} sets explicit controls for volatile PDF dates,
+engine-provenance fields, and trailer identifiers.  The package gate performs two
+clean builds with the same job name and requires identical SHA-256 hashes.

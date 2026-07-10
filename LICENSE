@@ -1,0 +1,10 @@
+# Mixed-license repository
+
+This repository is not covered by one package-wide license.  The controlling
+path-to-license map is `LICENSE_SCOPE.md`.
+
+- Code and code-oriented configuration: MIT; see `LICENSES/MIT.txt`.
+- Paper, documentation, data, and replay artifacts: CC BY 4.0; see
+  `LICENSES/CC-BY-4.0.txt` and its canonical legal-code URL.
+
+Copyright (c) 2026 Oleksiy Babanskyy.

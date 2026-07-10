@@ -1,0 +1,68 @@
+\section{Two exact factor representatives}
+\label{sec:orbits}
+
+The same $15$-element row has exact factors with different algebraic
+behavior.  This is a point at which the carrier $S_6$ and the row
+$\Lin(P)$ do not determine the structure of the factor.
+
+\begin{theorem}[Subgroup and non-subgroup representatives]
+\label[theorem]{thm:two-orbits}
+For the row $\Lin(P)$, the sets $\GM$ and $\Apublic$ are distinct exact left
+factors of size $48$.  Moreover,
+\[
+  \GM\cong S_2\wr S_3\text{ is a subgroup},
+  \qquad
+  \Apublic\text{ is not a subgroup},
+\]
+and
+\begin{equation}
+\label{eq:orbit-intersection}
+  |\GM\cap\Apublic|=24.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The exactness of the $\GM$ orbit is
+\cref{thm:syntheme-transversal}, and its subgroup structure is
+\cref{eq:wreath-stabilizer}.  The exactness of the $\Apublic$ orbit is the
+earlier P038 factorization recalled in \cref{eq:public-factor}; the standalone
+replay independently multiplies all $48\cdot15$ pairs and obtains the
+multiplicity profile $\{1:720\}$.
+
+The non-subgroup assertion has the concrete closure failure
+\begin{equation}
+\label{eq:closure-witness}
+  \word{012435},\ \word{102453}\in\Apublic,
+  \qquad
+  \word{012435}\,\word{102453}=\word{102354}\notin\Apublic.
+\end{equation}
+The product uses \cref{eq:multiplication-convention}.  Finally, direct
+intersection of the two locked $48$-word sets gives
+\cref{eq:orbit-intersection}.  The replay generates the words of
+$\Apublic$ from $H$, $K$, and $\tau$ in \cref{eq:public-factor} before
+performing either comparison.
+\end{proof}
+
+\begin{table}[H]
+\centering
+\caption{Two exact representatives for the same P038 row.  The
+$\Apublic$-orbit exactness belongs to the earlier public work; the subgroup
+orbit and the comparison are the additional statements.}
+\label{tab:two-orbits}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Property & $\GM$ & $\Apublic$ \\
+\midrule
+Cardinality & $48$ & $48$ \\
+Product with $\Lin(P)$ & exact & exact \\
+Multiplicity profile & $\{1:720\}$ & $\{1:720\}$ \\
+Algebraic type & subgroup $S_2\wr S_3$ & non-subgroup \\
+Normalized inventory index & $3$ & $5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Neither exactness nor cardinality alone distinguishes these representatives.
+Their left stabilizers, translation-orbit sizes, renormalization sections,
+and block-adjacency profiles do.  The complete claim that they represent
+exactly two global orbits is proved in \cref{thm:normalized-classification}.

@@ -1,0 +1,152 @@
+\section{All exact factors for the fixed row}
+\label{sec:classification}
+
+We now pass from two representatives to the complete family for the single
+row $\Lin(P)$.  This is the part of the paper whose proof is explicitly
+computer-assisted.
+
+\subsection{Global factors and normalized sections}
+
+Define
+\begin{equation}
+\label{eq:global-family}
+  \AllExact(P)=\left\{B\subseteq S_6:
+  B\times\Lin(P)\longrightarrow S_6\text{ is bijective}\right\}
+\end{equation}
+and its identity-normalized subfamily
+\begin{equation}
+\label{eq:normalized-family}
+  \Exact(P)=\{B\in\AllExact(P):\idperm\in B\}.
+\end{equation}
+The identity condition selects those tilings in which the untranslated tile
+$\Lin(P)$ occurs.  It restricts the global family but does not by itself form
+a quotient: residual copies are measured by base-tile renormalization.
+
+\begin{lemma}[Translation orbits and renormalization]
+\label[lemma]{lem:orbit-normalization}
+Left translation $x\cdot B=xB$ defines an action of $S_6$ on
+$\AllExact(P)$.  Every translation orbit meets $\Exact(P)$.  For
+$B,C\in\Exact(P)$, the following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $B$ and $C$ lie in the same left-translation orbit;
+\item $C=b^{-1}B$ for some $b\in B$.
+\end{enumerate}
+Consequently, the renormalization components of $\Exact(P)$ are precisely
+the intersections of the global translation orbits with $\Exact(P)$.
+\end{lemma}
+
+\begin{proof}
+If $B\Lin(P)=S_6$ exactly, then $xB\Lin(P)=S_6$ exactly for every
+$x\in S_6$, so the action is well defined.  Given $b\in B$, the factor
+$b^{-1}B$ contains the identity, proving that every orbit has a normalized
+representative.  If $C=xB$ and $\idperm\in C$, then
+$\idperm=xb$ for some $b\in B$, so $x=b^{-1}$ and $C=b^{-1}B$.  The converse
+is immediate.
+\end{proof}
+
+The solution indices used below come from a canonical-gauge inventory.  Put
+\[
+  \rho=\word{124503}.
+\]
+Relabeling every entry gives $\Lin(P^{\mathrm c})=\rho\Lin(P)$, where
+\begin{equation}
+\label{eq:canonical-p038-covers}
+  \operatorname{Cov}(P^{\mathrm c})=
+  \{(0,3),(0,5),(1,2),(2,4),(2,5),(3,4)\}.
+\end{equation}
+If $C$ is an identity-normalized factor for $\Lin(P^{\mathrm c})$, then
+\[
+  B=\rho^{-1}C\rho
+\]
+is one for $\Lin(P)$.  This bijection transfers canonical indices
+$1,\ldots,7$ without changing subgroup status or renormalization adjacency.
+
+\subsection{Exact-cover formulation}
+
+For each $b\in S_6$, let $T_b=b\Lin(P)$.  The exact-factor problem is an
+exact-cover problem with $720$ universe points and $720$ candidate tiles,
+each of size $15$.  All tiles are distinct; equivalently, $\Lin(P)$ has
+trivial left setwise stabilizer.  Identity normalization fixes
+$T_{\idperm}=\Lin(P)$, leaving $705$ points and $47$ open slots.  Exactly
+$653$ remaining candidates are disjoint from the base tile.
+
+The standalone search chooses an uncovered permutation having the fewest
+currently compatible tiles, branches over every such tile in lexicographic
+order, and rejects a node if the uncovered-point count is not fifteen times
+the number of open slots.  No time, node, or solution cap is present.  The
+complete traversal has $1253$ recursive nodes.  Its inductive completeness
+argument is given in \cref{app:exact-cover}.
+
+\begin{computertheorem}[Complete fixed-row factor classification]
+\label[computertheorem]{thm:normalized-classification}
+For the fixed poset $P$ in \cref{eq:public-covers}, the normalized family
+$\Exact(P)$ has exactly seven members.  Exactly one is a subgroup, namely
+$\GM$; the other six are non-subgroups and include $\Apublic$.
+
+The global family $\AllExact(P)$ has exactly $105$ members and exactly two
+orbits under left translation by $S_6$:
+\[
+  \AllExact(P)=S_6\cdot\GM\ \sqcup\ S_6\cdot\Apublic,
+  \qquad
+  |S_6\cdot\GM|=15,
+  \quad |S_6\cdot\Apublic|=90.
+\]
+Their left setwise stabilizers are
+\[
+  \Stab_L(\GM)=\GM,
+  \qquad
+  \Stab_L(\Apublic)=H,
+\]
+of orders $48$ and $8$, respectively.
+
+Under the canonical indexing transported by $\rho$, the two normalized
+orbit sections are
+\[
+  \{3\}
+  \qquad\text{and}\qquad
+  \{1,2,4,5,6,7\}.
+\]
+Here solution $3$ is $\GM$ and solution $5$ is $\Apublic$.  As
+$a$ ranges over the $48$ elements of $\Apublic$, each of the six normalized
+non-subgroup representatives occurs exactly eight times as
+$a^{-1}\Apublic$.
+\end{computertheorem}
+
+\begin{proof}
+The uncapped search returns seven unique exact covers.  For each, the chosen
+tile translators form a $48$-element set containing $\idperm$; direct
+multiplication by all fifteen row elements has $720$ distinct outputs.  The
+seven public factors agree, as complete sets of sets, with all seven factors
+transported from the canonical source inventory.  The comparison is $7/7$,
+not merely a comparison of counts or digests.
+
+Finite closure and inverse tests show that only solution $3$ is a subgroup,
+and its $48$ words equal the independently constructed matching stabilizer
+$\GM$.  Solution $5$ equals the factor $\Apublic$ regenerated from
+\cref{eq:public-factor}.  All $7\cdot48=336$ base-tile renormalizations stay
+inside the seven-factor inventory and give the two displayed components.
+By \cref{lem:orbit-normalization}, these are exactly the normalized sections
+of two global translation orbits.
+
+For the subgroup representative, $x\GM=\GM$ holds exactly when
+$x\in\GM$, so its left stabilizer has order $48$.  The inclusion
+$H\subseteq\Stab_L(\Apublic)$ follows from
+$\Apublic=HK\sqcup H\tau K$.  The replay checks all $720$ possible left
+translators and finds no others, proving
+$\Stab_L(\Apublic)=H$ of order $8$.  Orbit--stabilizer now gives
+\[
+  \frac{720}{48}=15,
+  \qquad
+  \frac{720}{8}=90.
+\]
+The two orbits are disjoint by their normalized sections, and every global
+factor has a normalization by \cref{lem:orbit-normalization}.  Hence they
+exhaust $\AllExact(P)$ and contain $15+90=105$ factors.  The complete
+renormalization lookup gives the stated eightfold multiplicities.
+\end{proof}
+
+\input{tables/normalized_factor_inventory}
+
+No claim is made here about a different row, a classification of all
+six-element posets, or an abstract classification of every exact
+factorization of $S_6$.

@@ -1,0 +1,39 @@
+\section{Notation, gauges, and scope}
+\label{app:gauges}
+
+\begin{longtable}{@{}p{0.22\textwidth}p{0.68\textwidth}@{}}
+\caption{Notation used in the paper.}\label{tab:notation}\\
+\toprule
+Symbol & Meaning \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning \\
+\midrule
+\endhead
+$P$ & Public-gauge P038 poset with covers in \cref{eq:public-covers}. \\
+$\Lin(P)$ & Its complete $15$-word linear-extension row. \\
+$M$ & Intrinsic cover-graph syntheme $01\mid25\mid34$. \\
+$\GM$ & Matching stabilizer $\Stab_{S_6}(M)\cong S_2\wr S_3$. \\
+$\Apublic$ & Non-subgroup factor $HK\sqcup H\tau K$ from the earlier public work. \\
+$\AllExact(P)$ & All exact left factors for the fixed row $\Lin(P)$. \\
+$\Exact(P)$ & Identity-normalized members of $\AllExact(P)$. \\
+$\Stab_L(B)$ & Left setwise stabilizer $\{x\in S_6:xB=B\}$. \\
+$\rho$ & P038 public-to-canonical relabeling word $\word{124503}$. \\
+$\sigma$ & Canonical P038-to-R037 relabeling word $\word{452301}$. \\
+$\omega$ & Position-reversal word $\word{543210}$. \\
+\bottomrule
+\end{longtable}
+
+The complete theorem classifies every exact left factor for one fixed row,
+not every exact factorization of $S_6$, every six-element poset, or every
+equivalence relation on factors.  It does not use a special dictionary
+involving the outer automorphism of $S_6$.  All synthemes use the ordinary
+perfect-matching action under \cref{eq:multiplication-convention}.
+
+For exact auditability, the locked JSON stores every canonical factor as a
+sorted list of $48$ six-digit words.  The public P038 factor of index $i$ is
+recovered by conjugating the canonical factor with $\rho^{-1}$, and the R037
+factor is recovered by conjugating with $\sigma$.  The short digests in
+\cref{tab:factor-inventory} are identifiers only; theorem verification uses
+complete sets.
