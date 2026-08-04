@@ -10,16 +10,40 @@
 From the repository root:
 
 ```text
+python scripts/replay_exact_factors.py --verify
+```
+
+The reviewer command recomputes the complete result and compares it byte for
+byte with `artifacts/replay_result.json` without writing.  A passing run
+reports `validation=40/40`, seven solutions in 1253 nodes, and 105 factors in
+two orbits.  The result serializes all seven independently found 48-word
+translator sets under `classification.independent_search`.
+
+The maintainer refresh command is:
+
+```text
 python scripts/replay_exact_factors.py
 ```
 
-The command rewrites `artifacts/replay_result.json` deterministically.  A
-passing run reports `validation=40/40`, seven solutions in 1253 nodes, and
-105 factors in two orbits.  The result serializes all seven independently
-found 48-word translator sets under `classification.independent_search`.
 
+## Public-package check
 
-## Manifest
+From the repository root:
+
+```text
+python scripts/check_public_package.py --check
+```
+
+This verifies the exact source manifest, the separately pinned PDF, release
+metadata, replay and assembly-record hashes, the single-PDF boundary, and the
+absence of non-package workflow references.  It fails closed on unexpected
+files.  Maintainers refresh the two non-circular manifests with:
+
+```text
+python scripts/check_public_package.py --write
+```
+
+## Manual manifest check
 
 On Linux or macOS:
 
@@ -54,4 +78,4 @@ pdflatex -jobname=A_Syntheme_Transversal_and_Exact_Left_Factor_Orbits_in_S6 -int
 The convenience PDF is excluded from `MANIFEST_SHA256.txt`; TeX distributions
 can differ in font/package bytes.  The LaTeX source and deterministic JSON
 artifacts are pinned there, while `RELEASE_SHA256.txt` pins the exact PDF
-binary distributed with version `v1.0.0`.
+binary distributed with version `v1.0.1`.

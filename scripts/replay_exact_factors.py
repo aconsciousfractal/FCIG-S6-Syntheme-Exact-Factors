@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import itertools
 import json
+import sys
 from collections import Counter, deque
 from pathlib import Path
 from typing import Iterable, Sequence
@@ -690,13 +691,24 @@ def main() -> int:
     here = Path(__file__).resolve().parent
     parser.add_argument("--data", type=Path, default=here.parent / "data/fixed_row_data.json")
     parser.add_argument("--json-out", type=Path, default=here.parent / "artifacts/replay_result.json")
+    parser.add_argument(
+        "--verify",
+        action="store_true",
+        help="recompute and compare with --json-out without writing",
+    )
     args = parser.parse_args()
     result = build_replay(args.data.resolve())
-    args.json_out.resolve().write_text(
-        json.dumps(result, indent=2, sort_keys=True, ensure_ascii=True) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
+    serialized = json.dumps(result, indent=2, sort_keys=True, ensure_ascii=True) + "\n"
+    output_path = args.json_out.resolve()
+    if args.verify:
+        if not output_path.is_file():
+            print(f"missing replay artifact: {output_path}", file=sys.stderr)
+            return 2
+        if output_path.read_text(encoding="utf-8") != serialized:
+            print(f"replay artifact mismatch: {output_path}", file=sys.stderr)
+            return 2
+    else:
+        output_path.write_text(serialized, encoding="utf-8", newline="\n")
     validation = result["validation"]
     search = result["classification"]["independent_search"]
     global_orbits = result["classification"]["global_translation_orbits"]

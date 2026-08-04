@@ -13,7 +13,7 @@
 
 ## Computational spine
 
-Run `python scripts/replay_exact_factors.py`.  The script reconstructs the
+Run `python scripts/replay_exact_factors.py --verify`.  The script reconstructs the
 poset row, matching stabilizer, structured non-subgroup factor, seven
 normalized factors, all 336 renormalizations, both global orbits, R037
 transport, Coxeter boundary, and complete block-graph profiles.

@@ -1,14 +1,15 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite the accompanying article. This is a mixed-license repository; see LICENSE_SCOPE.md."
 title: "A Syntheme Transversal and Exact Left-Factor Orbits in S6"
-version: "1.0.0"
+version: "1.0.1"
 type: software
 authors:
   - family-names: Babanskyy
     given-names: Oleksiy
     orcid: "https://orcid.org/0009-0001-6176-6208"
 repository-code: "https://github.com/aconsciousfractal/FCIG-S6-Syntheme-Exact-Factors"
-date-released: "2026-07-10"
+url: "https://github.com/aconsciousfractal/FCIG-S6-Syntheme-Exact-Factors/tree/v1.0.1"
+date-released: "2026-08-04"
 preferred-citation:
   type: article
   title: "A Syntheme Transversal and Exact Left-Factor Orbits in S6"

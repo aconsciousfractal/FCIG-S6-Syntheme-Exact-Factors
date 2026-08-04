@@ -1,14 +1,14 @@
 {
   "artifact": "S6_EXACT_LEFT_FACTOR_ASSEMBLY_RECORD",
   "artifact_version": "1.1",
-  "date": "2026-07-10",
+  "date": "2026-08-04",
   "package": "FCIG-S6-Syntheme-Exact-Factors",
-  "release_version": "1.0.0",
+  "release_version": "1.0.1",
   "replay": {
     "input_sha256": "fb4d91e580ec09f442789469a7ff95e256042eb9b5884e3b0249b5c471f2b141",
     "payload_sha256": "ca43676403419559b2c1bd307d7be372b8587572fd284ac537d88ecb3d82d683",
     "result_sha256": "158530830f4e64c0eb88ef5fb9dd3225acc131102cab50939297f353ac6248b3",
-    "script_sha256": "fd772decedf264f29d528d9ac1379fbe0873d8717e754b9726b7ee8df035bd09",
+    "script_sha256": "52f9b77f3c44ef0ec15e0d1800573849885a526a68420142bc67e561933fb1bd",
     "stdout": "validation=40/40 search=7 solutions/1253 nodes global=105 factors/2 orbits payload_sha256=ca43676403419559b2c1bd307d7be372b8587572fd284ac537d88ecb3d82d683"
   },
   "repository_url": "https://github.com/aconsciousfractal/FCIG-S6-Syntheme-Exact-Factors",

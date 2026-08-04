@@ -22,7 +22,7 @@ complete computer-assisted fixed-row classification.
 
 ## Release information
 
-- Version: `v1.0.0`.
+- Version: `v1.0.1`.
 - Canonical repository: `https://github.com/aconsciousfractal/FCIG-S6-Syntheme-Exact-Factors`.
 - Source and artifact integrity: `MANIFEST_SHA256.txt`.
 - Distributed PDF integrity: `RELEASE_SHA256.txt`.
@@ -33,10 +33,11 @@ checkout.
 
 ## Quick replay
 
-Python 3.10 or newer is sufficient; no third-party package is used.
+Python 3.10 or newer is sufficient; no third-party package is used.  The
+reviewer command is read-only:
 
 ```text
-python scripts/replay_exact_factors.py
+python scripts/replay_exact_factors.py --verify
 ```
 
 Expected summary:
@@ -48,6 +49,12 @@ global=105 factors/2 orbits
 
 See `REPRODUCE.md` for the full paper build and manifest checks, and
 `README_REVIEWER.md` for a claim-to-code map.
+
+The complete public-package check is also read-only:
+
+```text
+python scripts/check_public_package.py --check
+```
 
 ## Layout
 
